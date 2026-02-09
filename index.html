@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4cae4c;
+        }
+        .dashboard {
+            margin-top: 20px;
+        }
+        .record {
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Maintenance Data Input Form</h1>
+    <div class="form-container">
+        <form id="maintenanceForm">
+            <input type="text" id="taskName" placeholder="Task Name" required />
+            <input type="date" id="taskDate" required />
+            <textarea id="taskDescription" placeholder="Task Description" required></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <div class="dashboard">
+        <h2>Submitted Tasks</h2>
+        <div id="taskRecords"></div>
+    </div>
+    <script>
+        document.getElementById('maintenanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const taskName = document.getElementById('taskName').value;
+            const taskDate = document.getElementById('taskDate').value;
+            const taskDescription = document.getElementById('taskDescription').value;
+            const taskRecords = document.getElementById('taskRecords');
+            const record = document.createElement('div');
+            record.classList.add('record');
+            record.innerHTML = `<strong>${taskName}</strong> <br>Date: ${taskDate} <br>${taskDescription}`;
+            taskRecords.appendChild(record);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
